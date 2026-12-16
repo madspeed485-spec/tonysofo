@@ -82,5 +82,56 @@ import { site } from "../data/site";
     window.addEventListener("resize", () => {
       if (window.matchMedia("(min-width: 801px)").matches) setOpen(false);
     });
+
+    const sections = ["about", "experience", "projects", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const links = new Map(
+      [...panel.querySelectorAll<HTMLAnchorElement>("a")].map((link) => [
+        link.getAttribute("href") ?? "",
+        link,
+      ]),
+    );
+
+    const setCurrent = (id: string | null) => {
+      for (const [href, link] of links) {
+        const on = href === `#${id}`;
+        if (on) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    };
+
+    const pick = () => {
+      const header = document.querySelector(".site-header");
+      const topLine = (header?.getBoundingClientRect().height ?? 0) + 12;
+      const viewBottom = window.innerHeight;
+      let bestId: string | null = null;
+      let bestArea = 64;
+
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        const visible = Math.min(rect.bottom, viewBottom) - Math.max(rect.top, topLine);
+        if (visible > bestArea) {
+          bestArea = visible;
+          bestId = section.id;
+        }
+      }
+
+      setCurrent(bestId);
+    };
+
+    let frame = 0;
+    const schedule = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        pick();
+      });
+    };
+
+    pick();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
   }
 </script>

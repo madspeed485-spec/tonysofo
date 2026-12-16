@@ -48,7 +48,7 @@ export const site = {
   email: "amsofo@gmail.com",
   linkedin: "https://www.linkedin.com/in/tony-sofo/",
   github: "https://github.com/madspeed485-spec",
-  now: "Now · Senior QA Analyst at WEX FSM, Charlotte NC",
+  now: "Senior QA Analyst · Integration Engineer · Charlotte, NC",
   headline: {
     before: "Testing the",
     highlight: "connections",
@@ -135,5 +135,5 @@ export const site = {
   ] as Project[],
   contactHeading: "Let’s talk.",
   contactLede:
-    "For testing, an integration, or a build that needs to ship clean.",
+    "I'm open to work and open to conversations about testing, integration, or a build that needs to ship clean. Email me at amsofo@gmail.com.",
 };

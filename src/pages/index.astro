@@ -134,7 +134,9 @@ import { site } from "../data/site";
         <h2>{site.contactHeading}</h2>
         <p>{site.contactLede}</p>
         <div class="talk-actions">
-          <a class="btn btn-fill" href={`mailto:${site.email}`}>Email</a>
+          <a class="btn btn-fill" href={`mailto:${site.email}`} data-copy-email={site.email}>
+            <span data-email-label aria-live="polite">Email</span>
+          </a>
           <a
             class="btn btn-line"
             href={site.linkedin}
@@ -156,3 +158,24 @@ import { site } from "../data/site";
     </div>
   </section>
 </Base>
+
+<script>
+  const emailLink = document.querySelector<HTMLAnchorElement>("[data-copy-email]");
+  const emailLabel = document.querySelector<HTMLElement>("[data-email-label]");
+
+  if (emailLink && emailLabel) {
+    emailLink.addEventListener("click", async () => {
+      const email = emailLink.dataset.copyEmail ?? "";
+      try {
+        await navigator.clipboard.writeText(email);
+        const previous = emailLabel.textContent;
+        emailLabel.textContent = "Copied";
+        window.setTimeout(() => {
+          emailLabel.textContent = previous;
+        }, 1600);
+      } catch {
+        /* The mailto link still opens the mail app. */
+      }
+    });
+  }
+</script>

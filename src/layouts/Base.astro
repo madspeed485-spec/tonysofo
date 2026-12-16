@@ -33,6 +33,53 @@ const { title = site.pageTitle, description = site.description } = Astro.props;
   </head>
   <body>
     <CodeWash />
+    <div class="pointer-cloud" data-pointer-cloud aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <script>
+      const cloud = document.querySelector<HTMLElement>("[data-pointer-cloud]");
+      if (cloud) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let x = 0;
+        let y = 0;
+        let tx = 0;
+        let ty = 0;
+        let ready = false;
+
+        const place = () => {
+          cloud.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+        };
+
+        window.addEventListener("pointermove", (event) => {
+          tx = event.clientX;
+          ty = event.clientY;
+          if (!ready) {
+            x = tx;
+            y = ty;
+            ready = true;
+            cloud.classList.add("is-on");
+            place();
+          }
+        });
+
+        const follow = () => {
+          if (ready) {
+            if (reduce.matches) {
+              x = tx;
+              y = ty;
+            } else {
+              x += (tx - x) * 0.14;
+              y += (ty - y) * 0.14;
+            }
+            place();
+          }
+          requestAnimationFrame(follow);
+        };
+        follow();
+      }
+    </script>
     <a class="skip" href="#top">Skip to content</a>
     <Header />
     <main id="top" tabindex="-1">
