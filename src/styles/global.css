@@ -655,7 +655,7 @@ p {
   grid-template-columns: minmax(11rem, 17rem) minmax(0, 1fr);
   gap: 1.25rem 2rem;
   padding: 1.55rem 1.6rem;
-  border: 1px solid rgba(10, 10, 10, 0.06);
+  border: 1px solid transparent;
   border-radius: 1.7rem;
   background: rgba(255, 255, 255, 0.35);
 }
@@ -708,7 +708,7 @@ p {
   flex-direction: column;
   min-height: 100%;
   padding: 1.45rem 1.4rem 1.3rem;
-  border: 1px solid rgba(10, 10, 10, 0.06);
+  border: 1px solid transparent;
   border-radius: 1.7rem;
   background: rgba(255, 255, 255, 0.35);
 }

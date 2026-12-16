@@ -56,15 +56,15 @@ export const site = {
   },
   description:
     "Tony Sofo is a senior QA analyst and integration engineer in Charlotte, NC. He tests web and mobile apps, APIs, embedded systems, and connected platforms, and he builds software at T&T 8 Concepts.",
-  lede: "I validate web and mobile applications, APIs, embedded systems, and connected technology platforms. I partner with product and engineering teams in Agile and Scrum to strengthen development workflows, clarify requirements, and support stable, high-quality software releases.",
+  lede: "Web and mobile applications, APIs, embedded systems, and connected technology platforms: that's what I validate. Alongside product and engineering teams in Agile and Scrum, the work strengthens development workflows, clarifies requirements, and supports stable, high-quality software releases.",
   aboutHeading: "I like knowing it actually works.",
   about: {
     left: [
-      "I have extensive experience validating web and mobile applications, APIs, embedded systems, and connected technology platforms in diverse software environments.",
-      "Troubleshooting, debugging, root‑cause analysis, and defect resolution are where the time goes. I evaluate code changes, validate fixes, and use AI‑assisted development tools to accelerate testing, and I work in English and Spanish.",
+      "Extensive experience validating web and mobile applications, APIs, embedded systems, and connected technology platforms in diverse software environments.",
+      "Troubleshooting, debugging, root‑cause analysis, and defect resolution are where the time goes. Evaluating code changes, validating fixes, and using AI‑assisted development tools help accelerate testing. Bilingual in English and Spanish.",
     ],
     right: [
-      "I also run T&T 8 Concepts. I build websites, web apps, mobile apps, and CRMs for businesses with AI‑assisted coding, Astro, Git, and GitHub.",
+      "T&T 8 Concepts is where websites, web apps, mobile apps, and CRMs get built for businesses, using AI‑assisted coding, Astro, Git, and GitHub.",
       "Every release gets tested before it goes out, including Playwright (TypeScript) end‑to‑end tests on the live sites.",
     ],
   },
@@ -79,14 +79,14 @@ export const site = {
       dates: "2020 – 2026",
       title: "Senior QA Analyst | Integration Engineer",
       summary:
-        "I led quality assurance and integration testing for web and mobile applications supporting field service management, validating functionality from requirements and development through regression, user acceptance, and release. I ran API testing in Postman and Swagger/OpenAPI, and built automated Postman API test collections that turned manual endpoint checks into repeatable runs across three environments. I reproduced defects, isolated root causes, and validated fixes, used AI‑assisted development tools to review code changes and write targeted test cases, checked builds with GitHub Actions and GitLab CI/CD, and managed defects in Jira with product and engineering in Agile/Scrum.",
+        "Led quality assurance and integration testing for web and mobile applications supporting field service management, validating functionality from requirements and development through regression, user acceptance, and release. Ran API testing in Postman and Swagger/OpenAPI, and built automated Postman API test collections that turned manual endpoint checks into repeatable runs across three environments. Reproduced defects, isolated root causes, and validated fixes, used AI‑assisted development tools to review code changes and write targeted test cases, checked builds with GitHub Actions and GitLab CI/CD, and managed defects in Jira with product and engineering in Agile/Scrum.",
     },
     {
       company: "T&T 8 Concepts",
       dates: "2026 – Present",
       title: "Founder / Developer",
       summary:
-        "I build websites, web apps, mobile apps, and CRMs for businesses with AI‑assisted coding, Astro, Git, and GitHub. I test every release, including Playwright (TypeScript) end‑to‑end tests on the live sites.",
+        "Builds websites, web apps, mobile apps, and CRMs for businesses with AI‑assisted coding, Astro, Git, and GitHub. Tests every release, including Playwright (TypeScript) end‑to‑end tests on the live sites.",
     },
     {
       company: "Revelex",
@@ -94,7 +94,7 @@ export const site = {
       dates: "2016 – 2020",
       title: "Quality Assurance Analyst",
       summary:
-        "I supported the full software development lifecycle, from requirements and feature design through testing, defect resolution, and user acceptance. I designed and maintained test plans and test cases, ran functional, unit, system, and regression testing, investigated and isolated defects, and used automated testing to improve coverage. I also collaborated with front‑end developers on client‑facing websites and the design of a new email delivery tool.",
+        "Supported the full software development lifecycle, from requirements and feature design through testing, defect resolution, and user acceptance. Designed and maintained test plans and test cases, ran functional, unit, system, and regression testing, investigated and isolated defects, and used automated testing to improve coverage. Also collaborated with front‑end developers on client‑facing websites and the design of a new email delivery tool.",
     },
     {
       company: "ARRIS (currently CommScope)",
@@ -102,7 +102,7 @@ export const site = {
       dates: "2011 – 2016",
       title: "Software Automation Engineer",
       summary:
-        "I developed, executed, and maintained software test cases for product verification, quality assurance, and release validation. I designed test scenarios, ran manual and regression testing, and validated software upgrades, service authorization, and provisioning across set‑top box, IPTV, and wireless gateway platforms.",
+        "Developed, executed, and maintained software test cases for product verification, quality assurance, and release validation. Designed test scenarios, ran manual and regression testing, and validated software upgrades, service authorization, and provisioning across set‑top box, IPTV, and wireless gateway platforms.",
     },
   ] as Role[],
   projectsHeading: "Sites that are live, and the tests on them.",
@@ -135,5 +135,5 @@ export const site = {
   ] as Project[],
   contactHeading: "Let’s talk.",
   contactLede:
-    "I'm open to work and open to conversations about testing, integration, or a build that needs to ship clean. Email me at amsofo@gmail.com.",
+    "Open to work, and open to conversations about testing, integration, or a build that needs to ship clean. Email me at amsofo@gmail.com.",
 };
