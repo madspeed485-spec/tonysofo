@@ -657,7 +657,7 @@ p {
   padding: 1.55rem 1.6rem;
   border: 1px solid rgba(10, 10, 10, 0.06);
   border-radius: 1.7rem;
-  background: var(--card);
+  background: rgba(255, 255, 255, 0.35);
 }
 
 .company,
@@ -710,7 +710,7 @@ p {
   padding: 1.45rem 1.4rem 1.3rem;
   border: 1px solid rgba(10, 10, 10, 0.06);
   border-radius: 1.7rem;
-  background: var(--card);
+  background: rgba(255, 255, 255, 0.35);
 }
 
 .project .kicker {
@@ -763,7 +763,7 @@ p {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 1.85rem;
-  background: rgba(255, 252, 251, 0.94);
+  background: rgba(255, 255, 255, 0.35);
 }
 
 .talk > * {
@@ -1137,4 +1137,11 @@ p {
   .to-top.is-typing .key-b {
     animation: none;
   }
+}
+
+/* Transparent About text panels so the coding background shows through. */
+.split p,
+.facts {
+  background-color: transparent;
+  box-shadow: none;
 }
