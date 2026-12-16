@@ -30,6 +30,20 @@ const { title = site.pageTitle, description = site.description } = Astro.props;
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
+    <script is:inline>
+      // Always open at the top, even when the shared link carries a section hash.
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      window.scrollTo(0, 0);
+      window.addEventListener("pageshow", function () {
+        if (location.hash) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+        window.scrollTo(0, 0);
+      });
+    </script>
   </head>
   <body>
     <CodeWash />
@@ -85,3 +99,24 @@ const { title = site.pageTitle, description = site.description } = Astro.props;
     <Footer />
   </body>
 </html>
+
+<script>
+  // In-page links scroll to their section without adding a hash to the URL.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const id = link.getAttribute("href")?.slice(1) ?? "";
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      event.preventDefault();
+      const top =
+        id === "top"
+          ? 0
+          : target.getBoundingClientRect().top +
+            window.scrollY -
+            (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+      window.scrollTo({ top, behavior: reduceMotion.matches ? "instant" : "smooth" });
+      if (link.classList.contains("skip")) target.focus({ preventScroll: true });
+    });
+  });
+</script>
