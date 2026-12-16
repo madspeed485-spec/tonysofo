@@ -33,35 +33,48 @@ const { title = site.pageTitle, description = site.description } = Astro.props;
   </head>
   <body>
     <CodeWash />
-    <div class="spotlight" aria-hidden="true">
-      <div class="spotlight-dots"></div>
-      <div class="spotlight-glow"></div>
-      <div class="spotlight-halo"></div>
-    </div>
+    <CodeWash reveal />
+    <div class="spotlight-halo" aria-hidden="true"></div>
     <script>
-      const spotlight = document.querySelector<HTMLElement>(".spotlight");
+      const reveal = document.querySelector<HTMLElement>(".code-reveal");
+      const halo = document.querySelector<HTMLElement>(".spotlight-halo");
       const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      if (spotlight && finePointer.matches && !reducedMotion.matches) {
-        let mx = 0;
-        let my = 0;
+      if (reveal && halo && finePointer.matches && !reducedMotion.matches) {
+        reveal.classList.add("is-live");
+        halo.classList.add("is-live");
+
+        let cx = 0;
+        let cy = 0;
+        let seen = false;
         let frame = 0;
+
+        const apply = () => {
+          frame = 0;
+          if (!seen) return;
+          // The reveal copy scrolls with the page, so its mask uses page coordinates.
+          reveal.style.setProperty("--mx", `${cx + window.scrollX}px`);
+          reveal.style.setProperty("--my", `${cy + window.scrollY}px`);
+          halo.style.setProperty("--mx", `${cx}px`);
+          halo.style.setProperty("--my", `${cy}px`);
+        };
+        const schedule = () => {
+          if (frame) return;
+          frame = window.requestAnimationFrame(apply);
+        };
 
         window.addEventListener(
           "pointermove",
           (event) => {
-            mx = event.clientX;
-            my = event.clientY;
-            if (frame) return;
-            frame = window.requestAnimationFrame(() => {
-              frame = 0;
-              spotlight.style.setProperty("--mx", `${mx}px`);
-              spotlight.style.setProperty("--my", `${my}px`);
-            });
+            cx = event.clientX;
+            cy = event.clientY;
+            seen = true;
+            schedule();
           },
           { passive: true },
         );
+        window.addEventListener("scroll", schedule, { passive: true });
       }
     </script>
     <a class="skip" href="#top">Skip to content</a>

@@ -119,6 +119,12 @@ const fileCheck: Line[] = [
   blank,
 ];
 
+interface Props {
+  reveal?: boolean;
+}
+
+const { reveal = false } = Astro.props;
+
 const tiles = [
   { lines: fileRelease, side: fileTrace, brace: "{" },
   { lines: fileGate, side: fileCheck, brace: "}" },
@@ -131,7 +137,7 @@ const tiles = [
 ];
 ---
 
-<div class="code-wash" aria-hidden="true">
+<div class:list={["code-wash", { "code-reveal": reveal }]} aria-hidden="true">
   {
     tiles.map((tile) => (
       <div class="code-tile">
