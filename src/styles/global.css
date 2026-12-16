@@ -657,7 +657,7 @@ p {
   padding: 1.55rem 1.6rem;
   border: 1px solid transparent;
   border-radius: 1.7rem;
-  background: rgba(255, 255, 255, 0.35);
+  background: transparent;
 }
 
 .company,
@@ -710,7 +710,7 @@ p {
   padding: 1.45rem 1.4rem 1.3rem;
   border: 1px solid transparent;
   border-radius: 1.7rem;
-  background: rgba(255, 255, 255, 0.35);
+  background: transparent;
 }
 
 .project .kicker {
