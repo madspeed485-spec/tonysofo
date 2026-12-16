@@ -420,7 +420,7 @@ p {
   padding: 0.38rem 0.8rem 0.38rem 0.55rem;
   border: 1px solid rgba(10, 10, 10, 0.08);
   border-radius: 999px;
-  background: rgba(255, 252, 251, 0.94);
+  background: transparent;
   color: var(--ink-soft);
   font-size: 0.78rem;
   line-height: 1.35;
@@ -1142,6 +1142,15 @@ p {
 /* Transparent About text panels so the coding background shows through. */
 .split p,
 .facts {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Let the coding background and pointer reveal show through the hero text and section headings. */
+.hero h1,
+.lede,
+.section h2,
+.section-label {
   background-color: transparent;
   box-shadow: none;
 }
