@@ -1160,3 +1160,43 @@ p {
   background-color: transparent;
   box-shadow: none;
 }
+
+.role-bullets {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.role-bullets li {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+.role-bullets li + li {
+  margin-top: 0.55rem;
+}
+
+.role-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.62em;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+@media (max-width: 800px) {
+  .role-bullets {
+    margin-top: 0.8rem;
+    font-size: 0.92rem;
+  }
+
+  .role-bullets li {
+    padding-left: 1.15rem;
+  }
+}

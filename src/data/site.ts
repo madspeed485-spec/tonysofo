@@ -29,6 +29,7 @@ export type Role = {
   dates: string;
   title: string;
   summary: string;
+  bullets?: string[];
 };
 
 export type Project = {
@@ -74,19 +75,27 @@ export const site = {
   experienceHeading: "From the defect to the release.",
   roles: [
     {
-      company: "WEX Field Service Management (Payzerware)",
-      place: "Charlotte, NC",
-      dates: "2020 – 2026",
-      title: "Senior QA Analyst | Integration Engineer",
-      summary:
-        "Led quality assurance and integration testing for web and mobile applications supporting field service management, validating functionality from requirements and development through regression, user acceptance, and release. Ran API testing in Postman and Swagger/OpenAPI, and built automated Postman API test collections that turned manual endpoint checks into repeatable runs across three environments. Reproduced defects, isolated root causes, and validated fixes, used AI‑assisted development tools to review code changes and write targeted test cases, checked builds with GitHub Actions and GitLab CI/CD, and managed defects in Jira with product and engineering in Agile/Scrum.",
-    },
-    {
       company: "T&T 8 Concepts",
       dates: "2026 – Present",
       title: "Founder / Developer",
       summary:
         "Builds websites, web apps, mobile apps, and CRMs for businesses with AI‑assisted coding, Astro, Git, and GitHub. Tests every release, including Playwright (TypeScript) end‑to‑end tests on the live sites.",
+    },
+    {
+      company: "WEX Field Service Management (Payzerware)",
+      place: "Charlotte, NC",
+      dates: "2020 – 2026",
+      title: "Senior QA Analyst | Integration Engineer",
+      summary:
+        "Conducted quality assurance and integration testing for web and mobile applications supporting field service management, validating functionality from requirements and development through regression, user acceptance, and release.",
+      bullets: [
+        "Executed API testing, using Postman and Swagger/OpenAPI, analyzing endpoints, request/response structures, and data contracts to validate functionality and identify integration issues.",
+        "Developed automated Postman API test collections and scripts, converting manual endpoint checks into repeatable test executions across three environments.",
+        "Performed hands-on technical troubleshooting, exercising application code paths, reproducing defects, isolating root causes, and validating fixes through repeatable test scenarios.",
+        "Leveraged AI-assisted development tools to generate and refine code, review code changes, identify potential failure points, and translate findings into targeted test cases.",
+        "Utilized Git-based development workflows and CI/CD pipelines, including GitHub Actions and GitLab CI/CD, to review code changes and validate builds prior to release.",
+        "Managed defect identification, documentation, triage, and resolution through Jira while collaborating with product and engineering teams in Agile/Scrum environments to clarify acceptance criteria and ensure release quality.",
+      ],
     },
     {
       company: "Revelex",

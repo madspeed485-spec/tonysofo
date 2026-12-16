@@ -84,6 +84,13 @@ import { site } from "../data/site";
             <div class="role-body">
               <h3>{role.title}</h3>
               <p>{role.summary}</p>
+              {role.bullets ? (
+                <ul class="role-bullets">
+                  {role.bullets.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           </article>
         ))
