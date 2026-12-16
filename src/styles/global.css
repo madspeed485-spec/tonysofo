@@ -1154,3 +1154,9 @@ p {
   background-color: transparent;
   box-shadow: none;
 }
+
+/* Let the coding background and pointer reveal show through the footer. */
+.footer-bar {
+  background-color: transparent;
+  box-shadow: none;
+}
