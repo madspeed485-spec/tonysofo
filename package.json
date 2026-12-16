@@ -1,0 +1,15 @@
+{
+  "name": "tony-sofo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/geist-mono": "^5.3.1",
+    "astro": "^7.5.2"
+  }
+}

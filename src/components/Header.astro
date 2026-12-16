@@ -1,0 +1,86 @@
+---
+import { site } from "../data/site";
+---
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="#top">
+      <span class="dots" aria-hidden="true">
+        <i></i><i></i><i></i>
+        <i></i><b></b><i></i>
+        <i></i><i></i><b></b>
+      </span>
+      {site.name}
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-nav-toggle
+    >
+      <span class="sr-only">Menu</span>
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" data-nav-panel aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const panel = document.querySelector<HTMLElement>("[data-nav-panel]");
+
+  if (button && panel) {
+    const setOpen = (open: boolean) => {
+      panel.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    const focusable = () =>
+      [button, ...panel.querySelectorAll<HTMLAnchorElement>("a")];
+
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      setOpen(open);
+      if (open) panel.querySelector("a")?.focus();
+    });
+
+    panel.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const open = button.getAttribute("aria-expanded") === "true";
+      if (!open) return;
+
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.focus();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.matchMedia("(min-width: 801px)").matches) setOpen(false);
+    });
+  }
+</script>

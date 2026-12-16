@@ -1,0 +1,158 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base>
+  <section class="hero wrap">
+    <div>
+      <p class="now">
+        <span class="now-dot" aria-hidden="true"></span>
+        <span>{site.now}</span>
+      </p>
+      <h1>
+        <span class="h-line">{site.headline.before}</span>
+        <span class="mark">
+          <svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M8 24c16-14 46-16 78-13 36 3 64-4 96 3 8 2 14 8 12 16-3 14-16 20-34 24-42 10-96 12-138 3-14-3-20-8-19-16 1-7 3-12 5-17z"
+            ></path>
+          </svg>
+          <span class="mark-text">{site.headline.highlight}</span>
+        </span>
+        <span class="h-line">{site.headline.after}</span>
+      </h1>
+      <p class="lede">{site.lede}</p>
+      <div class="actions">
+        <a class="btn btn-fill" href="#projects">See my projects</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img
+        src="/tony-sofo.jpg"
+        width="618"
+        height="768"
+        alt="Portrait of Tony Sofo"
+      />
+      <figcaption>
+        <strong>{site.name}</strong>
+        <span>{site.role}</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section wrap" id="about">
+    <div class="section-label">
+      <p class="kicker">About</p>
+    </div>
+    <h2>{site.aboutHeading}</h2>
+    <div class="split">
+      <div>
+        {site.about.left.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div>
+        {site.about.right.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+    <dl class="facts">
+      <div>
+        <dt>Tools</dt>
+        <dd>{site.tools}</dd>
+      </div>
+      <div>
+        <dt>Certification</dt>
+        <dd>{site.certification}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section wrap" id="experience">
+    <div class="section-label">
+      <p class="kicker">Experience</p>
+    </div>
+    <h2>{site.experienceHeading}</h2>
+    <div class="roles">
+      {
+        site.roles.map((role) => (
+          <article class="role">
+            <div class="role-meta">
+              <p class="company">{role.company}</p>
+              {role.place ? <p>{role.place}</p> : null}
+              <p>{role.dates}</p>
+            </div>
+            <div class="role-body">
+              <h3>{role.title}</h3>
+              <p>{role.summary}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap" id="projects">
+    <div class="section-label">
+      <p class="kicker">Projects</p>
+    </div>
+    <h2>{site.projectsHeading}</h2>
+    <div class="projects">
+      {
+        site.projects.map((project) => (
+          <article class:list={["project", { featured: project.featured }]}>
+            <p class="kicker">{project.kicker}</p>
+            <h3>{project.name}</h3>
+            <p>{project.summary}</p>
+            {project.href ? (
+              <a
+                class="card-link"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit site <span aria-hidden="true">→</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : null}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap" id="contact">
+    <div class="talk">
+      <figure class="talk-photo">
+        <img
+          src="/tony-desk.jpg"
+          width="1095"
+          height="1095"
+          alt="Illustration of Tony Sofo working at his desk with his foldable phone"
+        />
+      </figure>
+      <div class="talk-copy">
+        <h2>{site.contactHeading}</h2>
+        <p>{site.contactLede}</p>
+        <div class="talk-actions">
+          <a class="btn btn-fill" href={`mailto:${site.email}`}>Email</a>
+          <a
+            class="btn btn-line"
+            href={site.linkedin}
+            target="_blank"
+            rel="me noopener noreferrer"
+          >
+            LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a
+            class="btn btn-line"
+            href={site.github}
+            target="_blank"
+            rel="me noopener noreferrer"
+          >
+            GitHub<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,160 @@
+---
+type Kind = "kw" | "cmt" | "str" | "punct";
+type Tok = { t: string; k?: Kind };
+type Line = Tok[];
+
+const kw = (t: string): Tok => ({ t, k: "kw" });
+const cm = (t: string): Tok => ({ t, k: "cmt" });
+const st = (t: string): Tok => ({ t, k: "str" });
+const pu = (t: string): Tok => ({ t, k: "punct" });
+const tx = (t: string): Tok => ({ t });
+const blank: Line = [];
+
+const fileRelease: Line[] = [
+  [cm("// release.spec.ts")],
+  blank,
+  [kw("import"), tx(" { test, expect } "), kw("from"), tx(" "), st('"@playwright/test"'), pu(";")],
+  blank,
+  [kw("test"), tx('("the path holds", async ({ page }) '), pu("{")],
+  [tx("  "), kw("await"), tx(" page.goto("), st('"/"'), tx(")"), pu(";")],
+  blank,
+  [tx("  "), tx("const heading = page.getByRole("), st('"heading"'), tx(")"), pu(";")],
+  [tx("  "), kw("await"), tx(" expect(heading).toBeVisible()"), pu(";")],
+  [pu("}")],
+  blank,
+  [kw("test"), tx('("links resolve", async ({ page }) '), pu("{")],
+  [tx("  "), kw("await"), tx(" page.goto("), st('"/"'), tx(")"), pu(";")],
+  blank,
+  [tx("  "), tx("const nav = page.getByRole("), st('"navigation"'), tx(")"), pu(";")],
+  [tx("  "), kw("await"), tx(" expect(nav).toBeVisible()"), pu(";")],
+  [pu("}")],
+  blank,
+  [kw("test"), tx('("the build answers", async ({ request }) '), pu("{")],
+  [tx("  "), tx("const res = "), kw("await"), tx(" request.get("), st('"/health"'), tx(")"), pu(";")],
+  blank,
+  [tx("  expect(res.ok()).toBe("), tx("true"), tx(")"), pu(";")],
+  [tx("  expect(res.status()).toBe(200)"), pu(";")],
+  [pu("}")],
+  blank,
+  [tx("function shipped(build) "), pu("{")],
+  [tx("  if (!build) "), kw("return"), tx(" false"), pu(";")],
+  blank,
+  [tx("  "), kw("return"), tx(" build.tested && build.green"), pu(";")],
+  [pu("}")],
+  blank,
+  blank,
+];
+
+const fileGate: Line[] = [
+  [cm("// gate.ts")],
+  blank,
+  [tx("type Build = "), pu("{")],
+  [tx("  id: "), st("string"), pu(";")],
+  [tx("  tested: "), st("boolean"), pu(";")],
+  [tx("  green: "), st("boolean"), pu(";")],
+  [pu("}")],
+  blank,
+  [tx("function gate(build: Build) "), pu("{")],
+  [tx("  if (!build.tested) "), pu("{")],
+  [tx("    "), kw("return"), tx(" false"), pu(";")],
+  [tx("  "), pu("}")],
+  blank,
+  [tx("  "), kw("return"), tx(" build.green"), pu(";")],
+  [pu("}")],
+  blank,
+  [tx("function label(build: Build) "), pu("{")],
+  [tx("  const state = gate(build) ? "), st('"pass"'), tx(" : "), st('"hold"'), pu(";")],
+  blank,
+  [tx("  "), kw("return"), tx(" build.id + "), st('" "'), tx(" + state"), pu(";")],
+  [pu("}")],
+  blank,
+  [tx("function assertReady(build: Build) "), pu("{")],
+  [tx("  if (!gate(build)) "), pu("{")],
+  [tx("    "), kw("throw"), tx(" new Error("), st('"hold"'), tx(")"), pu(";")],
+  [tx("  "), pu("}")],
+  [pu("}")],
+  blank,
+  [tx("export "), pu("{"), tx(" gate, label, assertReady "), pu("}")],
+  blank,
+  blank,
+];
+
+const fileTrace: Line[] = [
+  [cm("// trace.ts")],
+  blank,
+  [tx("const steps = []"), pu(";")],
+  blank,
+  [tx("function mark(name: "), st("string"), tx(") "), pu("{")],
+  [tx("  steps.push("), pu("{")],
+  [tx("    name,"), ],
+  [tx("    at: Date.now(),"), ],
+  [tx("  "), pu("}")],
+  [tx(")"), pu(";")],
+  [pu("}")],
+  blank,
+  [tx("function last() "), pu("{")],
+  [tx("  "), kw("return"), tx(" steps.at(-1) ?? null"), pu(";")],
+  [pu("}")],
+  blank,
+  [tx("export "), pu("{"), tx(" mark, last "), pu("}")],
+  blank,
+];
+
+const fileCheck: Line[] = [
+  [cm("// check.ts")],
+  blank,
+  [tx("function diff(actual, expected) "), pu("{")],
+  [tx("  if (actual === expected) "), pu("{")],
+  [tx("    "), kw("return"), tx(" []"), pu(";")],
+  [tx("  "), pu("}")],
+  blank,
+  [tx("  "), kw("return"), tx(" ["), st('"expected "'), tx(" + expected]"), pu(";")],
+  [pu("}")],
+  blank,
+  [tx("function passed(results) "), pu("{")],
+  [tx("  "), kw("return"), tx(" results.every((item) => item.ok)"), pu(";")],
+  [pu("}")],
+  blank,
+  [tx("export "), pu("{"), tx(" diff, passed "), pu("}")],
+  blank,
+];
+
+const tiles = [
+  { lines: fileRelease, side: fileTrace, brace: "{" },
+  { lines: fileGate, side: fileCheck, brace: "}" },
+  { lines: fileRelease, side: fileTrace, brace: "" },
+  { lines: fileGate, side: fileCheck, brace: "" },
+  { lines: fileRelease, side: fileTrace, brace: "" },
+  { lines: fileGate, side: fileCheck, brace: "" },
+  { lines: fileRelease, side: fileTrace, brace: "" },
+  { lines: fileGate, side: fileCheck, brace: "" },
+];
+---
+
+<div class="code-wash" aria-hidden="true">
+  {
+    tiles.map((tile) => (
+      <div class="code-tile">
+        <pre class="pane pane-left">
+          {tile.lines.map((line) => (
+            <span class="line">
+              {line.map((tok) => (tok.k ? <span class={tok.k}>{tok.t}</span> : tok.t))}
+            </span>
+          ))}
+        </pre>
+        <pre class="pane pane-right">
+          {tile.side.map((line) => (
+            <span class="line">
+              {line.map((tok) => (tok.k ? <span class={tok.k}>{tok.t}</span> : tok.t))}
+            </span>
+          ))}
+        </pre>
+        {tile.brace ? (
+          <span class={tile.brace === "{" ? "brace brace-open" : "brace brace-close"}>
+            {tile.brace}
+          </span>
+        ) : null}
+      </div>
+    ))
+  }
+</div>
