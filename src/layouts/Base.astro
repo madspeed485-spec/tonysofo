@@ -33,51 +33,35 @@ const { title = site.pageTitle, description = site.description } = Astro.props;
   </head>
   <body>
     <CodeWash />
-    <div class="pointer-cloud" data-pointer-cloud aria-hidden="true">
-      <span></span>
-      <span></span>
-      <span></span>
+    <div class="spotlight" aria-hidden="true">
+      <div class="spotlight-dots"></div>
+      <div class="spotlight-glow"></div>
+      <div class="spotlight-halo"></div>
     </div>
     <script>
-      const cloud = document.querySelector<HTMLElement>("[data-pointer-cloud]");
-      if (cloud) {
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-        let x = 0;
-        let y = 0;
-        let tx = 0;
-        let ty = 0;
-        let ready = false;
+      const spotlight = document.querySelector<HTMLElement>(".spotlight");
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-        const place = () => {
-          cloud.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-        };
+      if (spotlight && finePointer.matches && !reducedMotion.matches) {
+        let mx = 0;
+        let my = 0;
+        let frame = 0;
 
-        window.addEventListener("pointermove", (event) => {
-          tx = event.clientX;
-          ty = event.clientY;
-          if (!ready) {
-            x = tx;
-            y = ty;
-            ready = true;
-            cloud.classList.add("is-on");
-            place();
-          }
-        });
-
-        const follow = () => {
-          if (ready) {
-            if (reduce.matches) {
-              x = tx;
-              y = ty;
-            } else {
-              x += (tx - x) * 0.14;
-              y += (ty - y) * 0.14;
-            }
-            place();
-          }
-          requestAnimationFrame(follow);
-        };
-        follow();
+        window.addEventListener(
+          "pointermove",
+          (event) => {
+            mx = event.clientX;
+            my = event.clientY;
+            if (frame) return;
+            frame = window.requestAnimationFrame(() => {
+              frame = 0;
+              spotlight.style.setProperty("--mx", `${mx}px`);
+              spotlight.style.setProperty("--my", `${my}px`);
+            });
+          },
+          { passive: true },
+        );
       }
     </script>
     <a class="skip" href="#top">Skip to content</a>

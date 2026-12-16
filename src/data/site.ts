@@ -42,13 +42,13 @@ export type Project = {
 export const site = {
   name: "Tony Sofo",
   pageTitle: "Tony Sofo — Senior QA Analyst",
-  role: "Senior QA Analyst | Integration Engineer",
+  role: "Senior QA Analyst | API Testing | Integration Engineer",
   location: "Charlotte, NC",
   year: "2026",
   email: "amsofo@gmail.com",
   linkedin: "https://www.linkedin.com/in/tony-sofo/",
   github: "https://github.com/madspeed485-spec",
-  now: "Senior QA Analyst · Integration Engineer · Charlotte, NC",
+  now: "Senior QA Analyst · API Testing · Integration Engineer · Charlotte, NC",
   headline: {
     before: "Testing the",
     highlight: "connections",
@@ -56,12 +56,12 @@ export const site = {
   },
   description:
     "Tony Sofo is a senior QA analyst and integration engineer in Charlotte, NC. He tests web and mobile apps, APIs, embedded systems, and connected platforms, and he builds software at T&T 8 Concepts.",
-  lede: "I validate web and mobile apps, APIs, embedded systems, and connected platforms. I work with product and engineering in Agile and Scrum, and I stay with a defect until the cause is clear and the fix holds.",
+  lede: "I validate web and mobile applications, APIs, embedded systems, and connected technology platforms. I partner with product and engineering teams in Agile and Scrum to strengthen development workflows, clarify requirements, and support stable, high-quality software releases.",
   aboutHeading: "I like knowing it actually works.",
   about: {
     left: [
-      "Most of the job is checking that the pieces still work together after a change. That covers web and mobile apps, APIs, embedded systems, and connected platforms.",
-      "I partner with product and engineering in Agile and Scrum. Troubleshooting, debugging, root‑cause analysis, and defect resolution are where the time goes. I use AI‑assisted development tools for code review and test design, and I work in English and Spanish.",
+      "I have extensive experience validating web and mobile applications, APIs, embedded systems, and connected technology platforms in diverse software environments.",
+      "Troubleshooting, debugging, root‑cause analysis, and defect resolution are where the time goes. I evaluate code changes, validate fixes, and use AI‑assisted development tools to accelerate testing, and I work in English and Spanish.",
     ],
     right: [
       "I also run T&T 8 Concepts. I build websites, web apps, mobile apps, and CRMs for businesses with AI‑assisted coding, Astro, Git, and GitHub.",
@@ -69,17 +69,17 @@ export const site = {
     ],
   },
   tools:
-    "Postman, Swagger/OpenAPI, Playwright (TypeScript), Git, Visual Studio, GitHub Actions, GitLab CI/CD, Jira (including Zephyr).",
-  certification: "Learn AI Coding Certificate, Boot.dev, 2026.",
+    "Postman, Swagger/OpenAPI, Playwright (TypeScript), Git, Visual Studio (adapts to any IDE), GitHub Actions and GitLab CI/CD (adapts to any CI/CD), Jira (including Zephyr for test management), Agile methodologies.",
+  certification: "Learn AI Coding Certificate, Boot.dev.",
   experienceHeading: "From the defect to the release.",
   roles: [
     {
       company: "WEX Field Service Management (Payzerware)",
       place: "Charlotte, NC",
-      dates: "May 2020 – Present",
-      title: "Senior QA Analyst / Integration Engineer",
+      dates: "2020 – 2026",
+      title: "Senior QA Analyst | Integration Engineer",
       summary:
-        "I lead QA and integration testing for the web and mobile field service apps. API testing is in Postman and Swagger/OpenAPI, including automated Postman collections that run across three environments. I use AI‑assisted tools for code review and test design, check builds with GitHub Actions and GitLab CI/CD, and manage defects in Jira.",
+        "I led quality assurance and integration testing for web and mobile applications supporting field service management, validating functionality from requirements and development through regression, user acceptance, and release. I ran API testing in Postman and Swagger/OpenAPI, and built automated Postman API test collections that turned manual endpoint checks into repeatable runs across three environments. I reproduced defects, isolated root causes, and validated fixes, used AI‑assisted development tools to review code changes and write targeted test cases, checked builds with GitHub Actions and GitLab CI/CD, and managed defects in Jira with product and engineering in Agile/Scrum.",
     },
     {
       company: "T&T 8 Concepts",
@@ -91,18 +91,18 @@ export const site = {
     {
       company: "Revelex",
       place: "Boca Raton, FL",
-      dates: "May 2016 – March 2020",
+      dates: "2016 – 2020",
       title: "Quality Assurance Analyst",
       summary:
-        "I wrote test plans and test cases, and ran functional, system, and regression testing. I investigated defects, used automated testing, and helped maintain client‑facing websites.",
+        "I supported the full software development lifecycle, from requirements and feature design through testing, defect resolution, and user acceptance. I designed and maintained test plans and test cases, ran functional, unit, system, and regression testing, investigated and isolated defects, and used automated testing to improve coverage. I also collaborated with front‑end developers on client‑facing websites and the design of a new email delivery tool.",
     },
     {
-      company: "ARRIS (now CommScope)",
+      company: "ARRIS (currently CommScope)",
       place: "Boca Raton, FL",
-      dates: "August 2011 – May 2016",
+      dates: "2011 – 2016",
       title: "Software Automation Engineer",
       summary:
-        "Test cases covered set‑top box, IPTV, and wireless gateway platforms, with manual and regression testing.",
+        "I developed, executed, and maintained software test cases for product verification, quality assurance, and release validation. I designed test scenarios, ran manual and regression testing, and validated software upgrades, service authorization, and provisioning across set‑top box, IPTV, and wireless gateway platforms.",
     },
   ] as Role[],
   projectsHeading: "Sites that are live, and the tests on them.",
