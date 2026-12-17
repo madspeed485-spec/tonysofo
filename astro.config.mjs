@@ -1,8 +1,8 @@
 import { defineConfig } from "astro/config";
 
-// Preview only. tonysofo.com is not registered and is intentionally not set
-// as `site`, so this project does not emit canonical URLs for that domain.
+// Live on GitHub Pages at the custom domain tonysofo.com (root base).
 export default defineConfig({
+  site: "https://tonysofo.com",
   output: "static",
   compressHTML: true,
 });
