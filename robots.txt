@@ -1,3 +1,4 @@
-# Preview build. Do not index.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://tonysofo.com/sitemap.xml
